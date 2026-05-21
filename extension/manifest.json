@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Legal Risk Analyser",
+  "version": "1.0.0",
+  "description": "Instantly scan any legal document on the web for hidden risks.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://localhost:3001/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Legal Risk Analyser"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

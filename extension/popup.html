@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Risk Analyser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="header">
+    <span class="logo">⚖️</span>
+    <div>
+      <div class="title">Legal Risk Analyser</div>
+      <div class="subtitle">AI-powered clause scanner</div>
+    </div>
+  </div>
+
+  <div id="idle" class="section">
+    <p class="hint">Click below to scan the text on the current page for risky legal clauses.</p>
+    <button id="scan-btn" class="btn-primary">Scan this page</button>
+    <div class="api-row">
+      <input id="api-url" class="api-input" type="text" placeholder="API URL (default: http://localhost:3001)" />
+    </div>
+  </div>
+
+  <div id="running" class="section hidden">
+    <div class="steps-label">Agent steps</div>
+    <div id="steps" class="steps"></div>
+    <div class="thinking">
+      <span class="spinner"></span> Thinking…
+    </div>
+  </div>
+
+  <div id="result" class="section hidden">
+    <div class="score-row">
+      <div class="score-ring-wrap">
+        <svg class="score-svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#e5e7eb" stroke-width="10"/>
+          <circle id="score-arc" cx="50" cy="50" r="40" fill="none" stroke-width="10"
+            stroke-dasharray="251.3" stroke-dashoffset="251.3"
+            stroke-linecap="round" transform="rotate(-90 50 50)"/>
+        </svg>
+        <div class="score-center">
+          <span id="score-num" class="score-num">–</span>
+          <span class="score-denom">/10</span>
+        </div>
+      </div>
+      <div class="score-info">
+        <div id="score-label" class="score-label">–</div>
+        <p id="summary-text" class="summary"></p>
+        <div id="badge-row" class="badge-row"></div>
+      </div>
+    </div>
+
+    <div class="flags-label">Risk flags</div>
+    <div id="flags" class="flags"></div>
+
+    <button id="highlight-btn" class="btn-secondary">Highlight on page</button>
+    <button id="reset-btn" class="btn-ghost">Scan again</button>
+  </div>
+
+  <div id="error-box" class="section hidden">
+    <p id="error-msg" class="error-msg"></p>
+    <button id="retry-btn" class="btn-ghost">Try again</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
